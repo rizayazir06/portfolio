@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riza Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;line-height:1.6}header{padding:80px 20px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#7c3aed)}h1{font-size:3rem}p.tag{opacity:.9;margin-top:10px}nav{position:sticky;top:0;background:#111827;padding:10px;text-align:center}nav a{color:#fff;text-decoration:none;margin:0 15px}section{padding:60px 20px;max-width:1000px;margin:auto}.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{background:#1e293b;padding:20px;border-radius:18px;box-shadow:0 10px 20px rgba(0,0,0,.2)}.btn{display:inline-block;margin-top:20px;padding:12px 20px;background:#7c3aed;color:#fff;text-decoration:none;border-radius:12px}.skills span{display:inline-block;background:#334155;padding:10px 14px;border-radius:999px;margin:6px}footer{text-align:center;padding:30px;color:#cbd5e1}.highlight{color:#a78bfa}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}} .heroimg{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.15);margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:48px;animation:float 3s ease-in-out infinite}.typing{border-right:2px solid #fff;white-space:nowrap;overflow:hidden;display:inline-block;max-width:100%;animation:blink .8s step-end infinite}@keyframes blink{50%{border-color:transparent}} .glass{background:rgba(255,255,255,.08);backdrop-filter:blur(10px)} .links a{display:inline-block;margin:6px;padding:10px 14px;background:#334155;border-radius:12px;color:#fff;text-decoration:none} canvas#bg{position:fixed;inset:0;z-index:-1} .counter{margin-top:10px;color:#cbd5e1}.contactform{display:grid;gap:10px;max-width:500px;margin-top:20px}.contactform input,.contactform textarea{padding:12px;border:none;border-radius:12px;background:#0b1220;color:#fff}.contactform button{padding:12px;border:none;border-radius:12px;background:#22c55e;color:#fff;cursor:pointer}.neon{box-shadow:0 0 15px rgba(167,139,250,.5)}
+</head>
+<body><canvas id='bg'></canvas>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<header class='neon'>
+<div class='heroimg glass'>R</div>
+<h1>Hi, I'm <span class='highlight'>Riza</span></h1>
+<p class='tag'><span class='typing' id='typing'></span></p>
+<a class='btn' href="#projects">View Projects</a>
+</header>
+<section id='about'>
+<h2>About Me</h2>
+<p>I am an engineering student passionate about technology, machine learning, web creation, editing, cooking, singing and dancing. I love building useful projects and learning modern tools.</p>
+</section>
+<section id='skills'>
+<h2>Skills</h2>
+<div class='skills'>
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>C</span><span>Machine Learning</span><span>Canva</span><span>Editing</span>
+</div>
+</section>
+<section id='projects'>
+<h2>Projects</h2>
+<div class='card-grid'>
+<div class='card'><h3>Fake News Detection</h3><p>Machine learning project to classify news as real or fake.</p></div>
+<div class='card'><h3>Solar Panel Cleaner</h3><p>Automated solar-powered cleaning system with remote control.</p></div>
+<div class='card glass'><h3>Portfolio Website</h3><p>Modern personal portfolio with responsive design.</p></div>
+<div class='card glass'><h3>Internship Experience</h3><p>Hands-on experience in machine learning and practical workflows.</p></div>
+<div class='card'><h3>More Coming Soon</h3><p>Always learning and building new things.</p></div>
+</div>
+</section>
+<section id='contact'>
+<div class='counter'>Visitors: <span id='count'>0</span></div>
+<div class='links'><a href='#'>LinkedIn</a><a href='#'>GitHub</a><a href='#'>Instagram</a><a href='#'>Projects</a></div>
+<h2>Contact</h2>
+<p>Email: yourmail@example.com</p>
+<p>LinkedIn: linkedin.com/in/yourprofile</p>
+<p>GitHub: github.com/yourprofile</p>
+<a class='btn neon' href='#'>Download Resume</a>
+<form class='contactform' onsubmit='sendMsg(event)'><input placeholder='Your Name' required><input placeholder='Your Email' required><textarea rows='4' placeholder='Message'></textarea><button type='submit'>Send Message</button></form>
+</section>
+<footer>© 2026 Riza. Built with passion.</footer>
+<audio autoplay loop><source src='' type='audio/mpeg'></audio>
+<script>
+const words=['Engineering Student','AI Enthusiast','Creative Builder','Future Developer'];let i=0,j=0,del=false;const el=document.getElementById('typing');function type(){const w=words[i];el.textContent=w.slice(0,j);if(!del){j++;if(j>w.length){del=true;setTimeout(type,900);return;}}else{j--;if(j===0){del=false;i=(i+1)%words.length;}}setTimeout(type,del?60:120)}type();
+</script>
+<script>
+let c=localStorage.visits?+localStorage.visits:0;c++;localStorage.visits=c;document.getElementById('count').textContent=c;
+function sendMsg(e){e.preventDefault();alert('Message sent successfully!');e.target.reset();}
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');function rs(){canvas.width=innerWidth;canvas.height=innerHeight}rs();addEventListener('resize',rs);let p=[...Array(70)].map(()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5),vy:(Math.random()-.5),r:Math.random()*2+1}));function an(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const a of p){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>canvas.width)a.vx*=-1;if(a.y<0||a.y>canvas.height)a.vy*=-1;ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.28);ctx.fillStyle='rgba(255,255,255,.6)';ctx.fill();}requestAnimationFrame(an)}an();
+</script></body>
+</html>
